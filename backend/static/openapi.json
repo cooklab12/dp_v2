@@ -1,0 +1,1946 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Data Enterprise Portal API",
+    "version": "2.0.0",
+    "description": "REST API for Data Enterprise Portal - OpenAPI specification for backend team to implement services in Spring Boot or Python. This specification serves as the source of truth for all API contracts.",
+    "contact": {
+      "name": "Data Platform Team",
+      "email": "data-platform@company.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:5000/api",
+      "description": "Local Flask development server"
+    },
+    {
+      "url": "http://localhost:8080/api",
+      "description": "Production Spring Boot server (for future implementation)"
+    }
+  ],
+  "tags": [
+    {"name": "Search", "description": "Universal search across all modules"},
+    {"name": "Catalog", "description": "Data catalog management"},
+    {"name": "Profiling", "description": "Data profiling reports"},
+    {"name": "Marketplace", "description": "API and data feed marketplace"},
+    {"name": "Lineage", "description": "Data lineage visualization"},
+    {"name": "Quality", "description": "Data quality rules"},
+    {"name": "Operations", "description": "Operations monitoring"},
+    {"name": "Pipelines", "description": "Pipeline management"},
+    {"name": "Wiki", "description": "Knowledge base and Q&A"},
+    {"name": "Access", "description": "Access request management"},
+    {"name": "Legacy", "description": "Legacy application registry"},
+    {"name": "Dashboard", "description": "Personal dashboard"}
+  ],
+  "paths": {
+    "/search": {
+      "get": {
+        "tags": ["Search"],
+        "summary": "Universal search across all modules",
+        "description": "Searches across data catalog, quality rules, marketplace APIs, wiki articles, and pipelines",
+        "operationId": "universalSearch",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Search query string",
+            "schema": {"type": "string", "example": "customer"}
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Filter by domain",
+            "schema": {"type": "string"}
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "description": "Filter by type",
+            "schema": {"type": "string"}
+          },
+          {
+            "name": "owner",
+            "in": "query",
+            "required": false,
+            "description": "Filter by owner",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful search results",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/SearchResult"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search/suggestions": {
+      "get": {
+        "tags": ["Search"],
+        "summary": "Get search suggestions for autocomplete",
+        "operationId": "getSearchSuggestions",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "description": "Partial search query",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of suggestions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/domains": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "Get all data domains",
+        "operationId": "getDomains",
+        "responses": {
+          "200": {
+            "description": "List of domains",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/Domain"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/tables": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "Get all tables, optionally filtered by domain",
+        "operationId": "getTables",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Filter by domain",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of tables",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/Table"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/catalog/tables/{id}": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "Get table details by ID",
+        "operationId": "getTableDetails",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Table ID",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Table details",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Table"}
+              }
+            }
+          },
+          "404": {
+            "description": "Table not found"
+          }
+        }
+      }
+    },
+    "/catalog/tables/{id}/sample": {
+      "get": {
+        "tags": ["Catalog"],
+        "summary": "Get sample data for a table",
+        "operationId": "getTableSample",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Table ID",
+            "schema": {"type": "string"}
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Number of rows to return",
+            "schema": {"type": "integer", "default": 5}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sample data rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"type": "object", "additionalProperties": {"type": "string"}}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profiling/reports": {
+      "get": {
+        "tags": ["Profiling"],
+        "summary": "Get all profiling reports",
+        "operationId": "getAllProfilingReports",
+        "responses": {
+          "200": {
+            "description": "List of profiling reports",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/ProfilingReport"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profiling/tables/{tableId}/report": {
+      "get": {
+        "tags": ["Profiling"],
+        "summary": "Get profiling report for a specific table",
+        "operationId": "getTableProfilingReport",
+        "parameters": [
+          {
+            "name": "tableId",
+            "in": "path",
+            "required": true,
+            "description": "Table ID",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Profiling report",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/ProfilingReport"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/profiling/tables/{tableId}/execute": {
+      "post": {
+        "tags": ["Profiling"],
+        "summary": "Trigger profiling for a table",
+        "operationId": "triggerProfiling",
+        "parameters": [
+          {
+            "name": "tableId",
+            "in": "path",
+            "required": true,
+            "description": "Table ID",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Profiling completed",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/ProfilingReport"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marketplace/apis": {
+      "get": {
+        "tags": ["Marketplace"],
+        "summary": "Get all APIs",
+        "operationId": "getAllApis",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Filter by domain",
+            "schema": {"type": "string"}
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "Filter by status",
+            "schema": {"type": "string", "enum": ["ACTIVE", "DEPRECATED", "BETA"]}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of APIs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/MarketplaceApi"}
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Marketplace"],
+        "summary": "Create new API",
+        "operationId": "createApi",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/MarketplaceApi"}
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "API created",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/MarketplaceApi"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marketplace/domains": {
+      "get": {
+        "tags": ["Marketplace"],
+        "summary": "Get all domains",
+        "operationId": "getMarketplaceDomains",
+        "responses": {
+          "200": {
+            "description": "List of domains",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/marketplace/apis/{id}": {
+      "get": {
+        "tags": ["Marketplace"],
+        "summary": "Get API details by ID",
+        "operationId": "getApiById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "API ID",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "API details",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/MarketplaceApi"}
+              }
+            }
+          },
+          "404": {
+            "description": "API not found"
+          }
+        }
+      }
+    },
+    "/lineage/tables/{tableId}/graph": {
+      "get": {
+        "tags": ["Lineage"],
+        "summary": "Get lineage graph for a table",
+        "operationId": "getLineageGraph",
+        "parameters": [
+          {
+            "name": "tableId",
+            "in": "path",
+            "required": true,
+            "description": "Table ID",
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lineage graph",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/LineageGraph"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lineage/nodes": {
+      "get": {
+        "tags": ["Lineage"],
+        "summary": "Get all lineage nodes",
+        "operationId": "getAllLineageNodes",
+        "responses": {
+          "200": {
+            "description": "List of all nodes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/LineageNode"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lineage/edges": {
+      "get": {
+        "tags": ["Lineage"],
+        "summary": "Get all lineage edges",
+        "operationId": "getAllLineageEdges",
+        "responses": {
+          "200": {
+            "description": "List of all edges",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/LineageEdge"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lineage/metrics": {
+      "get": {
+        "tags": ["Lineage"],
+        "summary": "Get lineage metrics",
+        "operationId": "getLineageMetrics",
+        "responses": {
+          "200": {
+            "description": "Lineage metrics",
+            "content": {
+              "application/json": {
+                "schema": {"type": "object"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lineage/tables/{tableId}/column-lineage": {
+      "get": {
+        "tags": ["Lineage"],
+        "summary": "Get column-level lineage for a table",
+        "operationId": "getColumnLineage",
+        "parameters": [
+          {
+            "name": "tableId",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Column lineage data",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/ColumnLineage"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lineage/tables/dependencies": {
+      "get": {
+        "tags": ["Lineage"],
+        "summary": "Get table dependencies",
+        "operationId": "getTableDependencies",
+        "responses": {
+          "200": {
+            "description": "Table dependencies",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dependencies": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/TableDependency"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lineage/columns/rules": {
+      "get": {
+        "tags": ["Lineage"],
+        "summary": "Get column transformation rules",
+        "operationId": "getColumnTransformationRules",
+        "responses": {
+          "200": {
+            "description": "Transformation rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "columnRules": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/ColumnRule"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lineage/tables/{tableId}/sql": {
+      "get": {
+        "tags": ["Lineage"],
+        "summary": "Get transformation SQL for a table",
+        "operationId": "getTransformationSQL",
+        "parameters": [
+          {
+            "name": "tableId",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transformation SQL",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/TransformationSQL"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/quality/rules": {
+      "get": {
+        "tags": ["Quality"],
+        "summary": "Get all quality rules",
+        "operationId": "getAllQualityRules",
+        "responses": {
+          "200": {
+            "description": "List of quality rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/QualityRule"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/quality/rules/status/{status}": {
+      "get": {
+        "tags": ["Quality"],
+        "summary": "Get rules by status",
+        "operationId": "getRulesByStatus",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string", "enum": ["ACTIVE", "INACTIVE", "DRAFT"]}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of rules",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/QualityRule"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/quality/rules/{id}": {
+      "get": {
+        "tags": ["Quality"],
+        "summary": "Get rule by ID",
+        "operationId": "getQualityRuleById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Quality rule details",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/QualityRule"}
+              }
+            }
+          },
+          "404": {
+            "description": "Rule not found"
+          }
+        }
+      }
+    },
+    "/quality/metrics": {
+      "get": {
+        "tags": ["Quality"],
+        "summary": "Get quality metrics",
+        "operationId": "getQualityMetrics",
+        "responses": {
+          "200": {
+            "description": "Quality metrics",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/QualityMetrics"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/quality/rules/{id}/history": {
+      "get": {
+        "tags": ["Quality"],
+        "summary": "Get rule execution history",
+        "operationId": "getRuleExecutionHistory",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Execution history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/RuleExecution"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations/dashboard": {
+      "get": {
+        "tags": ["Operations"],
+        "summary": "Get dashboard metrics",
+        "operationId": "getDashboardMetrics",
+        "responses": {
+          "200": {
+            "description": "Dashboard metrics",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/DashboardMetrics"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations/alerts": {
+      "get": {
+        "tags": ["Operations"],
+        "summary": "Get recent alerts",
+        "operationId": "getRecentAlerts",
+        "responses": {
+          "200": {
+            "description": "List of alerts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/Alert"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations/jobs/history": {
+      "get": {
+        "tags": ["Operations"],
+        "summary": "Get job execution history",
+        "operationId": "getJobExecutionHistory",
+        "responses": {
+          "200": {
+            "description": "Job execution history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/JobExecution"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/operations/system-health": {
+      "get": {
+        "tags": ["Operations"],
+        "summary": "Get system health",
+        "operationId": "getSystemHealth",
+        "responses": {
+          "200": {
+            "description": "System health status",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/SystemHealth"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pipelines": {
+      "get": {
+        "tags": ["Pipelines"],
+        "summary": "Get all pipelines",
+        "operationId": "getAllPipelines",
+        "responses": {
+          "200": {
+            "description": "List of pipelines",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/Pipeline"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/pipelines/{id}": {
+      "get": {
+        "tags": ["Pipelines"],
+        "summary": "Get pipeline by ID",
+        "operationId": "getPipelineById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pipeline details",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Pipeline"}
+              }
+            }
+          },
+          "404": {
+            "description": "Pipeline not found"
+          }
+        }
+      }
+    },
+    "/wiki/questions": {
+      "get": {
+        "tags": ["Wiki"],
+        "summary": "Get all questions",
+        "operationId": "getAllQuestions",
+        "responses": {
+          "200": {
+            "description": "List of questions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/QuestionSummary"}
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["Wiki"],
+        "summary": "Create new question",
+        "operationId": "createQuestion",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/Question"}
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Question created",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Question"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/questions/search": {
+      "get": {
+        "tags": ["Wiki"],
+        "summary": "Search questions",
+        "operationId": "searchQuestions",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Search results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/QuestionSummary"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/questions/by-domain": {
+      "get": {
+        "tags": ["Wiki"],
+        "summary": "Get questions by domain",
+        "operationId": "getQuestionsByDomain",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of questions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/QuestionSummary"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/questions/by-tag": {
+      "get": {
+        "tags": ["Wiki"],
+        "summary": "Get questions by tag",
+        "operationId": "getQuestionsByTag",
+        "parameters": [
+          {
+            "name": "tag",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of questions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/QuestionSummary"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/questions/{id}": {
+      "get": {
+        "tags": ["Wiki"],
+        "summary": "Get question by ID",
+        "operationId": "getQuestionById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Question details",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Question"}
+              }
+            }
+          },
+          "404": {
+            "description": "Question not found"
+          }
+        }
+      }
+    },
+    "/wiki/questions/{questionId}/answers": {
+      "post": {
+        "tags": ["Wiki"],
+        "summary": "Add answer to question",
+        "operationId": "addAnswer",
+        "parameters": [
+          {
+            "name": "questionId",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/Answer"}
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Answer added"
+          }
+        }
+      }
+    },
+    "/wiki/questions/{questionId}/answers/{answerId}/accept": {
+      "post": {
+        "tags": ["Wiki"],
+        "summary": "Accept answer",
+        "operationId": "acceptAnswer",
+        "parameters": [
+          {
+            "name": "questionId",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          },
+          {
+            "name": "answerId",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Answer accepted"
+          }
+        }
+      }
+    },
+    "/wiki/tags": {
+      "get": {
+        "tags": ["Wiki"],
+        "summary": "Get all tags",
+        "operationId": "getAllWikiTags",
+        "responses": {
+          "200": {
+            "description": "List of tags",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/domains": {
+      "get": {
+        "tags": ["Wiki"],
+        "summary": "Get all domains",
+        "operationId": "getAllWikiDomains",
+        "responses": {
+          "200": {
+            "description": "List of domains",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"type": "string"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/stats": {
+      "get": {
+        "tags": ["Wiki"],
+        "summary": "Get wiki statistics",
+        "operationId": "getWikiStats",
+        "responses": {
+          "200": {
+            "description": "Wiki statistics",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/WikiStats"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/ai/ask": {
+      "post": {
+        "tags": ["Wiki"],
+        "summary": "Ask AI a question",
+        "operationId": "askAI",
+        "parameters": [
+          {
+            "name": "question",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "AI response",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/AIResponse"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/ai/check": {
+      "post": {
+        "tags": ["Wiki"],
+        "summary": "Check if AI can answer",
+        "operationId": "checkAICapability",
+        "parameters": [
+          {
+            "name": "question",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "AI capability check",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "canAnswer": {"type": "boolean"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/groups": {
+      "get": {
+        "tags": ["Wiki"],
+        "summary": "Get all expert groups",
+        "operationId": "getGroups",
+        "responses": {
+          "200": {
+            "description": "List of expert groups",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "groups": {
+                      "type": "array",
+                      "items": {"$ref": "#/components/schemas/ExpertGroup"}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/groups/{id}": {
+      "get": {
+        "tags": ["Wiki"],
+        "summary": "Get group details",
+        "operationId": "getGroupById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Group details",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/GroupDetails"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/groups/{groupId}/questions": {
+      "post": {
+        "tags": ["Wiki"],
+        "summary": "Post question to group",
+        "operationId": "postToGroup",
+        "parameters": [
+          {
+            "name": "groupId",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/Question"}
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Question posted",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/Question"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/access-requests/my-requests": {
+      "get": {
+        "tags": ["Access"],
+        "summary": "Get my access requests",
+        "operationId": "getMyRequests",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of access requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/AccessRequest"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/access-requests/pending-approvals": {
+      "get": {
+        "tags": ["Access"],
+        "summary": "Get pending approvals",
+        "operationId": "getPendingApprovals",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of pending requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/AccessRequest"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/legacy-apps": {
+      "get": {
+        "tags": ["Legacy"],
+        "summary": "Get all applications",
+        "operationId": "getAllApplications",
+        "responses": {
+          "200": {
+            "description": "List of applications",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {"$ref": "#/components/schemas/LegacyApplication"}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/legacy-apps/{id}": {
+      "get": {
+        "tags": ["Legacy"],
+        "summary": "Get application by ID",
+        "operationId": "getApplicationById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Application details",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/LegacyApplication"}
+              }
+            }
+          },
+          "404": {
+            "description": "Application not found"
+          }
+        }
+      }
+    },
+    "/dashboard/user": {
+      "get": {
+        "tags": ["Dashboard"],
+        "summary": "Get user dashboard",
+        "operationId": "getUserDashboard",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User dashboard data",
+            "content": {
+              "application/json": {
+                "schema": {"$ref": "#/components/schemas/UserDashboard"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dashboard/pending-actions": {
+      "get": {
+        "tags": ["Dashboard"],
+        "summary": "Get pending actions",
+        "operationId": "getPendingActions",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Pending actions",
+            "content": {
+              "application/json": {
+                "schema": {"type": "object"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dashboard/notifications": {
+      "get": {
+        "tags": ["Dashboard"],
+        "summary": "Get notifications",
+        "operationId": "getNotifications",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "query",
+            "required": false,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User notifications",
+            "content": {
+              "application/json": {
+                "schema": {"type": "array", "items": {"type": "object"}}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SearchResult": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string"},
+          "dataCatalog": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/CatalogResult"}
+          },
+          "rules": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/RuleResult"}
+          },
+          "marketplace": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/MarketplaceResult"}
+          },
+          "wiki": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/WikiResult"}
+          },
+          "pipelines": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/PipelineResult"}
+          }
+        }
+      },
+      "CatalogResult": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "tableName": {"type": "string"},
+          "domain": {"type": "string"},
+          "description": {"type": "string"},
+          "owner": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "matchType": {"type": "string", "enum": ["table_name", "column", "description", "tag"]},
+          "matchedText": {"type": "string"}
+        }
+      },
+      "RuleResult": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "type": {"type": "string"},
+          "targetTable": {"type": "string"},
+          "targetColumn": {"type": "string"},
+          "severity": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW"]},
+          "status": {"type": "string", "enum": ["ACTIVE", "INACTIVE", "DRAFT"]},
+          "createdBy": {"type": "string"},
+          "passRate": {"type": "number"},
+          "matchType": {"type": "string", "enum": ["name", "description", "target"]}
+        }
+      },
+      "MarketplaceResult": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "provider": {"type": "string"},
+          "status": {"type": "string", "enum": ["ACTIVE", "DEPRECATED", "BETA"]},
+          "version": {"type": "string"},
+          "endpoint": {"type": "string"},
+          "method": {"type": "string", "enum": ["GET", "POST", "PUT", "DELETE"]},
+          "consumers": {"type": "integer"},
+          "domain": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "WikiResult": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "body": {"type": "string"},
+          "author": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "votes": {"type": "integer"},
+          "answerCount": {"type": "integer"},
+          "status": {"type": "string", "enum": ["ANSWERED", "UNANSWERED"]},
+          "matchType": {"type": "string", "enum": ["title", "body", "tags"]}
+        }
+      },
+      "PipelineResult": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "status": {"type": "string", "enum": ["ACTIVE", "INACTIVE", "ERROR"]},
+          "sourceType": {"type": "string"},
+          "targetType": {"type": "string"},
+          "domain": {"type": "string"},
+          "lastRun": {"type": "string", "format": "date-time"}
+        }
+      },
+      "Domain": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "example": "dom_sales"},
+          "name": {"type": "string", "example": "Sales"},
+          "description": {"type": "string", "example": "Sales and revenue data"},
+          "tableCount": {"type": "integer", "example": 45}
+        }
+      },
+      "Column": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string", "example": "customer_id"},
+          "dataType": {"type": "string", "example": "INTEGER"},
+          "description": {"type": "string", "example": "Unique customer identifier"},
+          "isPrimaryKey": {"type": "boolean", "example": true},
+          "isNullable": {"type": "boolean", "example": false},
+          "classification": {"type": "string", "nullable": true, "example": "PII"}
+        }
+      },
+      "Table": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "example": "tbl_001"},
+          "name": {"type": "string", "example": "customer_master"},
+          "domain": {"type": "string", "example": "Sales"},
+          "description": {"type": "string", "example": "Master customer information"},
+          "owner": {"type": "string", "example": "John Doe"},
+          "rowCount": {"type": "integer", "format": "int64", "example": 150000},
+          "lastUpdated": {"type": "string", "format": "date-time", "example": "2024-02-01T10:30:00Z"},
+          "tags": {"type": "array", "items": {"type": "string"}, "example": ["PII", "Master Data"]},
+          "columns": {"type": "array", "items": {"$ref": "#/components/schemas/Column"}}
+        },
+        "required": ["id", "name", "domain"]
+      },
+      "ProfilingReport": {
+        "type": "object",
+        "properties": {
+          "tableId": {"type": "string"},
+          "tableName": {"type": "string"},
+          "profiledAt": {"type": "string", "format": "date-time"},
+          "rowCount": {"type": "integer"},
+          "columnCount": {"type": "integer"},
+          "nullCount": {"type": "integer"},
+          "duplicateCount": {"type": "integer"},
+          "columns": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/ColumnStatistics"}
+          }
+        }
+      },
+      "ColumnStatistics": {
+        "type": "object",
+        "properties": {
+          "name": {"type": "string"},
+          "dataType": {"type": "string"},
+          "nullCount": {"type": "integer"},
+          "uniqueCount": {"type": "integer"},
+          "min": {"type": "number"},
+          "max": {"type": "number"},
+          "mean": {"type": "number"},
+          "median": {"type": "number"},
+          "stdDev": {"type": "number"},
+          "distribution": {
+            "type": "object",
+            "properties": {
+              "buckets": {"type": "array", "items": {"type": "string"}},
+              "counts": {"type": "array", "items": {"type": "integer"}}
+            }
+          }
+        }
+      },
+      "MarketplaceApi": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "provider": {"type": "string"},
+          "status": {"type": "string", "enum": ["ACTIVE", "DEPRECATED", "BETA"]},
+          "version": {"type": "string"},
+          "endpoint": {"type": "string"},
+          "method": {"type": "string", "enum": ["GET", "POST", "PUT", "DELETE"]},
+          "authentication": {"type": "string"},
+          "sla": {"type": "string"},
+          "consumers": {"type": "integer"},
+          "domain": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "LineageGraph": {
+        "type": "object",
+        "properties": {
+          "tableId": {"type": "string"},
+          "nodes": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/LineageNode"}
+          },
+          "edges": {
+            "type": "array",
+            "items": {"$ref": "#/components/schemas/LineageEdge"}
+          }
+        }
+      },
+      "LineageNode": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"type": "string", "enum": ["SOURCE", "TABLE", "TARGET", "TRANSFORMATION"]},
+          "label": {"type": "string"},
+          "metadata": {"type": "object"}
+        }
+      },
+      "LineageEdge": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "source": {"type": "string"},
+          "target": {"type": "string"},
+          "label": {"type": "string"},
+          "transformationType": {"type": "string"}
+        }
+      },
+      "ColumnLineage": {
+        "type": "object",
+        "properties": {
+          "columnName": {"type": "string"},
+          "sourceColumns": {"type": "array", "items": {"type": "string"}},
+          "transformations": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "TableDependency": {
+        "type": "object",
+        "properties": {
+          "tableId": {"type": "string"},
+          "tableName": {"type": "string"},
+          "dependencies": {"type": "array", "items": {"type": "string"}},
+          "dependents": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "ColumnRule": {
+        "type": "object",
+        "properties": {
+          "column": {"type": "string"},
+          "rule": {"type": "string"},
+          "description": {"type": "string"}
+        }
+      },
+      "TransformationSQL": {
+        "type": "object",
+        "properties": {
+          "step": {"type": "integer"},
+          "description": {"type": "string"},
+          "sql": {"type": "string"}
+        }
+      },
+      "QualityRule": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "type": {"type": "string"},
+          "targetTable": {"type": "string"},
+          "targetColumn": {"type": "string"},
+          "condition": {"type": "string"},
+          "severity": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW"]},
+          "status": {"type": "string", "enum": ["ACTIVE", "INACTIVE", "DRAFT"]},
+          "createdBy": {"type": "string"},
+          "createdDate": {"type": "string", "format": "date-time"},
+          "lastRun": {"type": "string", "format": "date-time"},
+          "passRate": {"type": "number"}
+        }
+      },
+      "QualityMetrics": {
+        "type": "object",
+        "properties": {
+          "totalRules": {"type": "integer"},
+          "activeRules": {"type": "integer"},
+          "overallPassRate": {"type": "number"},
+          "failedRulesLast24h": {"type": "integer"}
+        }
+      },
+      "RuleExecution": {
+        "type": "object",
+        "properties": {
+          "executionId": {"type": "string"},
+          "timestamp": {"type": "string", "format": "date-time"},
+          "status": {"type": "string", "enum": ["PASSED", "FAILED", "RUNNING"]},
+          "passRate": {"type": "number"},
+          "failedRecords": {"type": "integer"}
+        }
+      },
+      "DashboardMetrics": {
+        "type": "object",
+        "properties": {
+          "totalRules": {"type": "integer"},
+          "activePipelines": {"type": "integer"},
+          "dataQualityScore": {"type": "number"},
+          "failedJobs": {"type": "integer"}
+        }
+      },
+      "Alert": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "type": {"type": "string", "enum": ["ERROR", "WARNING", "INFO"]},
+          "message": {"type": "string"},
+          "timestamp": {"type": "string", "format": "date-time"},
+          "source": {"type": "string"}
+        }
+      },
+      "JobExecution": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "status": {"type": "string"},
+          "startTime": {"type": "string", "format": "date-time"},
+          "endTime": {"type": "string", "format": "date-time"},
+          "duration": {"type": "integer"}
+        }
+      },
+      "SystemHealth": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string"},
+          "uptime": {"type": "string"},
+          "cpuUsage": {"type": "number"},
+          "memoryUsage": {"type": "number"}
+        }
+      },
+      "Pipeline": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "status": {"type": "string"},
+          "schedule": {"type": "string"},
+          "source": {"type": "object"},
+          "target": {"type": "object"},
+          "transformations": {"type": "array", "items": {"type": "object"}},
+          "classifications": {"type": "object"}
+        }
+      },
+      "QuestionSummary": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "author": {"type": "string"},
+          "domain": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "votes": {"type": "integer"},
+          "answerCount": {"type": "integer"},
+          "viewCount": {"type": "integer"},
+          "isAnswered": {"type": "boolean"},
+          "status": {"type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"]},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "updatedAt": {"type": "string", "format": "date-time"},
+          "timeAgo": {"type": "string"}
+        }
+      },
+      "Question": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "title": {"type": "string"},
+          "body": {"type": "string"},
+          "author": {"type": "string"},
+          "authorEmail": {"type": "string"},
+          "domain": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string"}},
+          "votes": {"type": "integer"},
+          "answerCount": {"type": "integer"},
+          "viewCount": {"type": "integer"},
+          "status": {"type": "string", "enum": ["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"]},
+          "isAnswered": {"type": "boolean"},
+          "acceptedAnswerId": {"type": "string"},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "updatedAt": {"type": "string", "format": "date-time"},
+          "answers": {"type": "array", "items": {"$ref": "#/components/schemas/Answer"}},
+          "comments": {"type": "array", "items": {"$ref": "#/components/schemas/Comment"}}
+        }
+      },
+      "Answer": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "questionId": {"type": "string"},
+          "body": {"type": "string"},
+          "author": {"type": "string"},
+          "authorEmail": {"type": "string"},
+          "votes": {"type": "integer"},
+          "isAccepted": {"type": "boolean"},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "updatedAt": {"type": "string", "format": "date-time"},
+          "comments": {"type": "array", "items": {"$ref": "#/components/schemas/Comment"}}
+        }
+      },
+      "Comment": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "parentId": {"type": "string"},
+          "body": {"type": "string"},
+          "author": {"type": "string"},
+          "authorEmail": {"type": "string"},
+          "createdAt": {"type": "string", "format": "date-time"},
+          "updatedAt": {"type": "string", "format": "date-time"}
+        }
+      },
+      "WikiStats": {
+        "type": "object",
+        "properties": {
+          "totalQuestions": {"type": "integer"},
+          "totalAnswers": {"type": "integer"},
+          "resolvedQuestions": {"type": "integer"},
+          "openQuestions": {"type": "integer"},
+          "totalViews": {"type": "integer"},
+          "totalTags": {"type": "integer"},
+          "totalDomains": {"type": "integer"}
+        }
+      },
+      "AIResponse": {
+        "type": "object",
+        "properties": {
+          "canAnswer": {"type": "boolean"},
+          "answer": {"$ref": "#/components/schemas/AIQuestion"},
+          "message": {"type": "string"},
+          "groups": {
+            "type": "object",
+            "properties": {
+              "groups": {
+                "type": "array",
+                "items": {"$ref": "#/components/schemas/ExpertGroup"}
+              }
+            }
+          }
+        }
+      },
+      "AIQuestion": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "question": {"type": "string"},
+          "answer": {"type": "string"},
+          "confidence": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW"]},
+          "relatedArticles": {"type": "array", "items": {"type": "string"}},
+          "suggestedTags": {"type": "array", "items": {"type": "string"}},
+          "answered": {"type": "boolean"},
+          "timestamp": {"type": "string", "format": "date-time"}
+        }
+      },
+      "ExpertGroup": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "memberCount": {"type": "integer"},
+          "questionCount": {"type": "integer"}
+        }
+      },
+      "GroupDetails": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "memberCount": {"type": "integer"},
+          "questionCount": {"type": "integer"},
+          "members": {"type": "array", "items": {"type": "string"}},
+          "experts": {"type": "array", "items": {"type": "string"}}
+        }
+      },
+      "AccessRequest": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "requester": {"type": "string"},
+          "resourceType": {"type": "string"},
+          "resourceId": {"type": "string"},
+          "resourceName": {"type": "string"},
+          "accessLevel": {"type": "string", "enum": ["READ", "WRITE", "ADMIN"]},
+          "justification": {"type": "string"},
+          "duration": {"type": "string", "enum": ["TEMPORARY", "PERMANENT"]},
+          "expiryDate": {"type": "string", "format": "date"},
+          "status": {"type": "string", "enum": ["PENDING", "APPROVED", "REJECTED", "EXPIRED"]},
+          "submittedAt": {"type": "string", "format": "date-time"},
+          "reviewedBy": {"type": "string", "nullable": true},
+          "reviewedAt": {"type": "string", "format": "date-time", "nullable": true}
+        }
+      },
+      "LegacyApplication": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "name": {"type": "string"},
+          "description": {"type": "string"},
+          "technology": {"type": "string"},
+          "owner": {"type": "string"},
+          "status": {"type": "string"},
+          "deploymentYear": {"type": "integer"},
+          "dataDependencies": {"type": "array", "items": {"type": "string"}},
+          "migrationPlan": {"type": "string"}
+        }
+      },
+      "UserDashboard": {
+        "type": "object",
+        "properties": {
+          "userId": {"type": "string"},
+          "pendingRequests": {"type": "array", "items": {"$ref": "#/components/schemas/AccessRequest"}},
+          "awaitingApproval": {"type": "array", "items": {"$ref": "#/components/schemas/AccessRequest"}},
+          "myRules": {"type": "array", "items": {"$ref": "#/components/schemas/QualityRule"}},
+          "recentActivity": {"type": "array", "items": {"type": "object"}},
+          "notifications": {"type": "array", "items": {"$ref": "#/components/schemas/Alert"}}
+        }
+      }
+    }
+  }
+}
