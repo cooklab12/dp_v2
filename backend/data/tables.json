@@ -1,0 +1,391 @@
+[
+  {
+    "id": "tbl_001",
+    "name": "customer_master",
+    "domain": "Sales",
+    "description": "Master customer information with demographics and contact details",
+    "owner": "John Doe",
+    "rowCount": 150000,
+    "lastUpdated": "2024-02-01T10:30:00Z",
+    "tags": ["PII", "Master Data", "Critical"],
+    "columns": [
+      {"name": "customer_id", "dataType": "INTEGER", "description": "Unique customer identifier", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "first_name", "dataType": "VARCHAR(100)", "description": "Customer first name", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "last_name", "dataType": "VARCHAR(100)", "description": "Customer last name", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "email", "dataType": "VARCHAR(255)", "description": "Customer email address", "isPrimaryKey": false, "isNullable": true, "classification": "PII"},
+      {"name": "phone", "dataType": "VARCHAR(20)", "description": "Customer phone number", "isPrimaryKey": false, "isNullable": true, "classification": "PII"},
+      {"name": "age", "dataType": "INTEGER", "description": "Customer age", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "gender", "dataType": "VARCHAR(10)", "description": "Customer gender", "isPrimaryKey": false, "isNullable": true, "classification": "PII"},
+      {"name": "city", "dataType": "VARCHAR(100)", "description": "Customer city", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "country", "dataType": "VARCHAR(100)", "description": "Customer country", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "created_at", "dataType": "TIMESTAMP", "description": "Record creation timestamp", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "updated_at", "dataType": "TIMESTAMP", "description": "Record last update timestamp", "isPrimaryKey": false, "isNullable": false, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_002",
+    "name": "sales_transactions",
+    "domain": "Sales",
+    "description": "Transactional sales data including all customer purchases",
+    "owner": "Jane Smith",
+    "rowCount": 2500000,
+    "lastUpdated": "2024-02-03T14:20:00Z",
+    "tags": ["Transactional", "High Volume"],
+    "columns": [
+      {"name": "transaction_id", "dataType": "BIGINT", "description": "Unique transaction identifier", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "customer_id", "dataType": "INTEGER", "description": "Foreign key to customer", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "product_id", "dataType": "INTEGER", "description": "Product identifier", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "transaction_date", "dataType": "TIMESTAMP", "description": "Transaction timestamp", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "quantity", "dataType": "INTEGER", "description": "Quantity purchased", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "unit_price", "dataType": "DECIMAL(10,2)", "description": "Price per unit", "isPrimaryKey": false, "isNullable": false, "classification": "Financial"},
+      {"name": "total_amount", "dataType": "DECIMAL(12,2)", "description": "Total transaction amount", "isPrimaryKey": false, "isNullable": false, "classification": "Financial"},
+      {"name": "payment_method", "dataType": "VARCHAR(50)", "description": "Payment method used", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "store_id", "dataType": "INTEGER", "description": "Store identifier", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_003",
+    "name": "product_catalog",
+    "domain": "Sales",
+    "description": "Complete product catalog with pricing and inventory",
+    "owner": "Bob Johnson",
+    "rowCount": 8500,
+    "lastUpdated": "2024-01-28T09:15:00Z",
+    "tags": ["Catalog", "Reference Data"],
+    "columns": [
+      {"name": "product_id", "dataType": "INTEGER", "description": "Unique product identifier", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "sku", "dataType": "VARCHAR(50)", "description": "Stock keeping unit", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "product_name", "dataType": "VARCHAR(200)", "description": "Product name", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "category", "dataType": "VARCHAR(100)", "description": "Product category", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "price", "dataType": "DECIMAL(10,2)", "description": "Product price", "isPrimaryKey": false, "isNullable": false, "classification": "Financial"},
+      {"name": "cost", "dataType": "DECIMAL(10,2)", "description": "Product cost", "isPrimaryKey": false, "isNullable": true, "classification": "Financial"},
+      {"name": "stock_quantity", "dataType": "INTEGER", "description": "Available stock", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "reorder_level", "dataType": "INTEGER", "description": "Reorder threshold", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_004",
+    "name": "email_campaigns",
+    "domain": "Marketing",
+    "description": "Marketing email campaign tracking and results",
+    "owner": "Alice Williams",
+    "rowCount": 45000,
+    "lastUpdated": "2024-02-02T16:45:00Z",
+    "tags": ["Marketing", "PII"],
+    "columns": [
+      {"name": "campaign_id", "dataType": "INTEGER", "description": "Unique campaign identifier", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "campaign_name", "dataType": "VARCHAR(200)", "description": "Campaign name", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "subject_line", "dataType": "VARCHAR(500)", "description": "Email subject line", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "sent_date", "dataType": "TIMESTAMP", "description": "Campaign send date", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "recipient_count", "dataType": "INTEGER", "description": "Number of recipients", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "open_rate", "dataType": "DECIMAL(5,2)", "description": "Email open rate percentage", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "click_rate", "dataType": "DECIMAL(5,2)", "description": "Click rate percentage", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_005",
+    "name": "web_analytics_events",
+    "domain": "Marketing",
+    "description": "Website user behavior and analytics event data",
+    "owner": "Charlie Brown",
+    "rowCount": 50000000,
+    "lastUpdated": "2024-02-04T00:00:00Z",
+    "tags": ["Analytics", "High Volume", "PII"],
+    "columns": [
+      {"name": "event_id", "dataType": "BIGINT", "description": "Unique event identifier", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "session_id", "dataType": "VARCHAR(100)", "description": "Session identifier", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "user_id", "dataType": "INTEGER", "description": "User identifier", "isPrimaryKey": false, "isNullable": true, "classification": "PII"},
+      {"name": "event_type", "dataType": "VARCHAR(50)", "description": "Event type (pageview, click, etc)", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "page_url", "dataType": "VARCHAR(500)", "description": "Page URL", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "event_timestamp", "dataType": "TIMESTAMP", "description": "Event timestamp", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "referrer", "dataType": "VARCHAR(500)", "description": "Referrer URL", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "device_type", "dataType": "VARCHAR(50)", "description": "Device type", "isPrimaryKey": false, "isNullable": true, "classification": "PII"}
+    ]
+  },
+  {
+    "id": "tbl_006",
+    "name": "general_ledger",
+    "domain": "Finance",
+    "description": "Financial transactions and general ledger entries",
+    "owner": "Diana Prince",
+    "rowCount": 890000,
+    "lastUpdated": "2024-02-03T17:30:00Z",
+    "tags": ["Financial", "Critical", "Confidential"],
+    "columns": [
+      {"name": "entry_id", "dataType": "BIGINT", "description": "Unique entry identifier", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "account_number", "dataType": "VARCHAR(20)", "description": "Account number", "isPrimaryKey": false, "isNullable": false, "classification": "Financial"},
+      {"name": "entry_date", "dataType": "TIMESTAMP", "description": "Entry date", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "debit_amount", "dataType": "DECIMAL(15,2)", "description": "Debit amount", "isPrimaryKey": false, "isNullable": true, "classification": "Financial"},
+      {"name": "credit_amount", "dataType": "DECIMAL(15,2)", "description": "Credit amount", "isPrimaryKey": false, "isNullable": true, "classification": "Financial"},
+      {"name": "description", "dataType": "VARCHAR(500)", "description": "Entry description", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "journal_id", "dataType": "INTEGER", "description": "Journal reference", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_007",
+    "name": "budget_forecast",
+    "domain": "Finance",
+    "description": "Annual budget planning and forecasting data",
+    "owner": "Evan Wright",
+    "rowCount": 12500,
+    "lastUpdated": "2024-01-15T11:00:00Z",
+    "tags": ["Financial", "Planning"],
+    "columns": [
+      {"name": "budget_id", "dataType": "INTEGER", "description": "Budget identifier", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "department", "dataType": "VARCHAR(100)", "description": "Department name", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "category", "dataType": "VARCHAR(100)", "description": "Budget category", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "fiscal_year", "dataType": "INTEGER", "description": "Fiscal year", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "quarter", "dataType": "VARCHAR(10)", "description": "Quarter", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "planned_amount", "dataType": "DECIMAL(15,2)", "description": "Planned budget", "isPrimaryKey": false, "isNullable": false, "classification": "Financial"},
+      {"name": "actual_amount", "dataType": "DECIMAL(15,2)", "description": "Actual spend", "isPrimaryKey": false, "isNullable": true, "classification": "Financial"},
+      {"name": "variance", "dataType": "DECIMAL(15,2)", "description": "Budget variance", "isPrimaryKey": false, "isNullable": true, "classification": "Financial"}
+    ]
+  },
+  {
+    "id": "tbl_008",
+    "name": "employee_records",
+    "domain": "HR",
+    "description": "Employee master data with HR information",
+    "owner": "Fiona Green",
+    "rowCount": 12500,
+    "lastUpdated": "2024-01-30T14:00:00Z",
+    "tags": ["PII", "Confidential", "HR"],
+    "columns": [
+      {"name": "employee_id", "dataType": "INTEGER", "description": "Employee identifier", "isPrimaryKey": true, "isNullable": false, "classification": "PII"},
+      {"name": "first_name", "dataType": "VARCHAR(100)", "description": "First name", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "last_name", "dataType": "VARCHAR(100)", "description": "Last name", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "email", "dataType": "VARCHAR(255)", "description": "Work email", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "department", "dataType": "VARCHAR(100)", "description": "Department", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "position", "dataType": "VARCHAR(100)", "description": "Job position", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "hire_date", "dataType": "TIMESTAMP", "description": "Hire date", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "salary", "dataType": "DECIMAL(12,2)", "description": "Annual salary", "isPrimaryKey": false, "isNullable": true, "classification": "Confidential"},
+      {"name": "manager_id", "dataType": "INTEGER", "description": "Manager ID", "isPrimaryKey": false, "isNullable": true, "classification": "PII"}
+    ]
+  },
+  {
+    "id": "tbl_009",
+    "name": "payroll_data",
+    "domain": "HR",
+    "description": "Payroll and compensation data for all employees",
+    "owner": "George Miller",
+    "rowCount": 12500,
+    "lastUpdated": "2024-02-01T09:00:00Z",
+    "tags": ["PII", "Confidential", "Financial", "HR"],
+    "columns": [
+      {"name": "payroll_id", "dataType": "BIGINT", "description": "Payroll identifier", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "employee_id", "dataType": "INTEGER", "description": "Employee reference", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "pay_period_start", "dataType": "TIMESTAMP", "description": "Pay period start", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "pay_period_end", "dataType": "TIMESTAMP", "description": "Pay period end", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "gross_pay", "dataType": "DECIMAL(12,2)", "description": "Gross pay", "isPrimaryKey": false, "isNullable": false, "classification": "Confidential"},
+      {"name": "net_pay", "dataType": "DECIMAL(12,2)", "description": "Net pay", "isPrimaryKey": false, "isNullable": false, "classification": "Confidential"},
+      {"name": "tax_deductions", "dataType": "DECIMAL(12,2)", "description": "Tax deductions", "isPrimaryKey": false, "isNullable": true, "classification": "Confidential"}
+    ]
+  },
+  {
+    "id": "tbl_010",
+    "name": "inventory_levels",
+    "domain": "Operations",
+    "description": "Real-time inventory and stock level data",
+    "owner": "Hannah Davis",
+    "rowCount": 45000,
+    "lastUpdated": "2024-02-04T08:00:00Z",
+    "tags": ["Inventory", "Operations"],
+    "columns": [
+      {"name": "inventory_id", "dataType": "BIGINT", "description": "Inventory record ID", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "product_id", "dataType": "INTEGER", "description": "Product reference", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "warehouse_id", "dataType": "INTEGER", "description": "Warehouse location", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "quantity_on_hand", "dataType": "INTEGER", "description": "Current quantity", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "reorder_point", "dataType": "INTEGER", "description": "Reorder threshold", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "last_stock_update", "dataType": "TIMESTAMP", "description": "Last update timestamp", "isPrimaryKey": false, "isNullable": false, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_011",
+    "name": "supply_chain",
+    "domain": "Operations",
+    "description": "Supply chain and vendor relationship data",
+    "owner": "Ian Wilson",
+    "rowCount": 32000,
+    "lastUpdated": "2024-02-02T13:20:00Z",
+    "tags": ["Supply Chain", "Operations"],
+    "columns": [
+      {"name": "supply_id", "dataType": "BIGINT", "description": "Supply chain ID", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "vendor_id", "dataType": "INTEGER", "description": "Vendor identifier", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "product_id", "dataType": "INTEGER", "description": "Product reference", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "ship_date", "dataType": "TIMESTAMP", "description": "Shipment date", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "expected_delivery", "dataType": "TIMESTAMP", "description": "Expected delivery", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "quantity", "dataType": "INTEGER", "description": "Order quantity", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "status", "dataType": "VARCHAR(50)", "description": "Order status", "isPrimaryKey": false, "isNullable": false, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_012",
+    "name": "support_tickets",
+    "domain": "Customer Service",
+    "description": "Customer support tickets and case history",
+    "owner": "Karen Taylor",
+    "rowCount": 125000,
+    "lastUpdated": "2024-02-04T10:00:00Z",
+    "tags": ["Customer Service", "PII"],
+    "columns": [
+      {"name": "ticket_id", "dataType": "BIGINT", "description": "Ticket identifier", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "customer_id", "dataType": "INTEGER", "description": "Customer reference", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "subject", "dataType": "VARCHAR(500)", "description": "Ticket subject", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "status", "dataType": "VARCHAR(50)", "description": "Ticket status", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "priority", "dataType": "VARCHAR(20)", "description": "Priority level", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "created_date", "dataType": "TIMESTAMP", "description": "Creation date", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "assigned_to", "dataType": "INTEGER", "description": "Assigned agent", "isPrimaryKey": false, "isNullable": true, "classification": "PII"},
+      {"name": "resolution_date", "dataType": "TIMESTAMP", "description": "Resolution date", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_013",
+    "name": "customer_feedback",
+    "domain": "Customer Service",
+    "description": "Customer satisfaction survey and feedback data",
+    "owner": "Leo Anderson",
+    "rowCount": 350000,
+    "lastUpdated": "2024-02-03T15:30:00Z",
+    "tags": ["Customer Service", "Feedback"],
+    "columns": [
+      {"name": "feedback_id", "dataType": "BIGINT", "description": "Feedback ID", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "customer_id", "dataType": "INTEGER", "description": "Customer reference", "isPrimaryKey": false, "isNullable": true, "classification": "PII"},
+      {"name": "rating", "dataType": "INTEGER", "description": "Customer rating (1-5)", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "feedback_text", "dataType": "TEXT", "description": "Feedback comments", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "feedback_date", "dataType": "TIMESTAMP", "description": "Feedback date", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "category", "dataType": "VARCHAR(100)", "description": "Feedback category", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_014",
+    "name": "order_fulfillment",
+    "domain": "Operations",
+    "description": "Order processing and fulfillment status",
+    "owner": "Maria Garcia",
+    "rowCount": 780000,
+    "lastUpdated": "2024-02-04T11:00:00Z",
+    "tags": ["Operations", "Orders"],
+    "columns": [
+      {"name": "order_id", "dataType": "BIGINT", "description": "Order identifier", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "customer_id", "dataType": "INTEGER", "description": "Customer reference", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "order_date", "dataType": "TIMESTAMP", "description": "Order date", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "fulfillment_date", "dataType": "TIMESTAMP", "description": "Fulfillment date", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "shipping_address", "dataType": "VARCHAR(500)", "description": "Shipping address", "isPrimaryKey": false, "isNullable": true, "classification": "PII"},
+      {"name": "order_status", "dataType": "VARCHAR(50)", "description": "Order status", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "tracking_number", "dataType": "VARCHAR(100)", "description": "Tracking number", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_015",
+    "name": "social_media_mentions",
+    "domain": "Marketing",
+    "description": "Social media monitoring and brand mentions",
+    "owner": "Nathan Lee",
+    "rowCount": 2500000,
+    "lastUpdated": "2024-02-04T07:30:00Z",
+    "tags": ["Social Media", "Marketing"],
+    "columns": [
+      {"name": "mention_id", "dataType": "BIGINT", "description": "Mention ID", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "platform", "dataType": "VARCHAR(50)", "description": "Social platform", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "mention_date", "dataType": "TIMESTAMP", "description": "Mention date", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "sentiment", "dataType": "VARCHAR(20)", "description": "Sentiment score", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "mention_text", "dataType": "TEXT", "description": "Mention content", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "follower_count", "dataType": "INTEGER", "description": "Author followers", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_016",
+    "name": "subscriber_data",
+    "domain": "Marketing",
+    "description": "Newsletter and subscription customer data",
+    "owner": "Olivia Martinez",
+    "rowCount": 98000,
+    "lastUpdated": "2024-02-01T12:00:00Z",
+    "tags": ["Marketing", "PII"],
+    "columns": [
+      {"name": "subscriber_id", "dataType": "BIGINT", "description": "Subscriber ID", "isPrimaryKey": true, "isNullable": false, "classification": "PII"},
+      {"name": "email", "dataType": "VARCHAR(255)", "description": "Subscriber email", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "subscription_date", "dataType": "TIMESTAMP", "description": "Subscription date", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "status", "dataType": "VARCHAR(20)", "description": "Subscription status", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "preferences", "dataType": "TEXT", "description": "Subscription preferences", "isPrimaryKey": false, "isNullable": true, "classification": "PII"}
+    ]
+  },
+  {
+    "id": "tbl_017",
+    "name": "vendor_master",
+    "domain": "Finance",
+    "description": "Master vendor and supplier information",
+    "owner": "Peter White",
+    "rowCount": 5500,
+    "lastUpdated": "2024-01-25T10:00:00Z",
+    "tags": ["Finance", "Procurement"],
+    "columns": [
+      {"name": "vendor_id", "dataType": "INTEGER", "description": "Vendor ID", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "vendor_name", "dataType": "VARCHAR(200)", "description": "Vendor name", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "contact_person", "dataType": "VARCHAR(200)", "description": "Contact person", "isPrimaryKey": false, "isNullable": true, "classification": "PII"},
+      {"name": "email", "dataType": "VARCHAR(255)", "description": "Vendor email", "isPrimaryKey": false, "isNullable": true, "classification": "PII"},
+      {"name": "phone", "dataType": "VARCHAR(20)", "description": "Vendor phone", "isPrimaryKey": false, "isNullable": true, "classification": "PII"},
+      {"name": "payment_terms", "dataType": "VARCHAR(100)", "description": "Payment terms", "isPrimaryKey": false, "isNullable": true, "classification": "Financial"},
+      {"name": "currency", "dataType": "VARCHAR(10)", "description": "Default currency", "isPrimaryKey": false, "isNullable": true, "classification": "Financial"}
+    ]
+  },
+  {
+    "id": "tbl_018",
+    "name": "asset_registry",
+    "domain": "Finance",
+    "description": "Company asset tracking and depreciation",
+    "owner": "Quinn Harris",
+    "rowCount": 25000,
+    "lastUpdated": "2024-01-20T14:00:00Z",
+    "tags": ["Finance", "Assets"],
+    "columns": [
+      {"name": "asset_id", "dataType": "INTEGER", "description": "Asset ID", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "asset_name", "dataType": "VARCHAR(200)", "description": "Asset name", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "asset_type", "dataType": "VARCHAR(100)", "description": "Asset type", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "purchase_date", "dataType": "TIMESTAMP", "description": "Purchase date", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "purchase_cost", "dataType": "DECIMAL(15,2)", "description": "Purchase cost", "isPrimaryKey": false, "isNullable": false, "classification": "Financial"},
+      {"name": "current_value", "dataType": "DECIMAL(15,2)", "description": "Current value", "isPrimaryKey": false, "isNullable": true, "classification": "Financial"},
+      {"name": "depreciation", "dataType": "DECIMAL(15,2)", "description": "Accumulated depreciation", "isPrimaryKey": false, "isNullable": true, "classification": "Financial"},
+      {"name": "location", "dataType": "VARCHAR(200)", "description": "Asset location", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_019",
+    "name": "training_records",
+    "domain": "HR",
+    "description": "Employee training and certification records",
+    "owner": "Rachel Clark",
+    "rowCount": 45000,
+    "lastUpdated": "2024-01-28T16:00:00Z",
+    "tags": ["HR", "Training"],
+    "columns": [
+      {"name": "record_id", "dataType": "BIGINT", "description": "Record ID", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "employee_id", "dataType": "INTEGER", "description": "Employee reference", "isPrimaryKey": false, "isNullable": false, "classification": "PII"},
+      {"name": "training_name", "dataType": "VARCHAR(200)", "description": "Training name", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "training_type", "dataType": "VARCHAR(100)", "description": "Training type", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "completion_date", "dataType": "TIMESTAMP", "description": "Completion date", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "certificate_url", "dataType": "VARCHAR(500)", "description": "Certificate URL", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "expiry_date", "dataType": "TIMESTAMP", "description": "Certification expiry", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  },
+  {
+    "id": "tbl_020",
+    "name": "shipping_manifests",
+    "domain": "Operations",
+    "description": "Shipping and logistics manifest data",
+    "owner": "Sam Lewis",
+    "rowCount": 450000,
+    "lastUpdated": "2024-02-04T06:00:00Z",
+    "tags": ["Operations", "Logistics"],
+    "columns": [
+      {"name": "manifest_id", "dataType": "BIGINT", "description": "Manifest ID", "isPrimaryKey": true, "isNullable": false, "classification": "Critical"},
+      {"name": "shipment_id", "dataType": "VARCHAR(100)", "description": "Shipment identifier", "isPrimaryKey": false, "isNullable": false, "classification": null},
+      {"name": "origin", "dataType": "VARCHAR(200)", "description": "Origin address", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "destination", "dataType": "VARCHAR(200)", "description": "Destination address", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "ship_date", "dataType": "TIMESTAMP", "description": "Shipping date", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "estimated_delivery", "dataType": "TIMESTAMP", "description": "Estimated delivery", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "carrier", "dataType": "VARCHAR(100)", "description": "Shipping carrier", "isPrimaryKey": false, "isNullable": true, "classification": null},
+      {"name": "weight", "dataType": "DECIMAL(10,2)", "description": "Shipment weight", "isPrimaryKey": false, "isNullable": true, "classification": null}
+    ]
+  }
+]

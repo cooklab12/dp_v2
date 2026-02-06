@@ -1,0 +1,167 @@
+[
+  {
+    "id": "pipe_001",
+    "name": "Customer Data Ingestion",
+    "description": "Daily sync from CRM to data lake",
+    "status": "ACTIVE",
+    "schedule": "0 2 * * *",
+    "sourceType": "DATABASE",
+    "targetType": "S3",
+    "domain": "Sales",
+    "lastRun": "2024-02-04T02:00:00Z"
+  },
+  {
+    "id": "pipe_002",
+    "name": "Sales Transaction Processing",
+    "description": "Real-time sales transaction pipeline from POS systems",
+    "status": "ACTIVE",
+    "schedule": "STREAMING",
+    "sourceType": "KAFKA",
+    "targetType": "DATABASE",
+    "domain": "Sales",
+    "lastRun": "2024-02-04T11:30:00Z"
+  },
+  {
+    "id": "pipe_003",
+    "name": "Product Catalog Sync",
+    "description": "Hourly product catalog updates from ERP",
+    "status": "ACTIVE",
+    "schedule": "0 * * * *",
+    "sourceType": "REST_API",
+    "targetType": "DATABASE",
+    "domain": "Sales",
+    "lastRun": "2024-02-04T11:00:00Z"
+  },
+  {
+    "id": "pipe_004",
+    "name": "Email Campaign Analytics",
+    "description": "Aggregate email campaign performance metrics",
+    "status": "ACTIVE",
+    "schedule": "0 3 * * *",
+    "sourceType": "DATABASE",
+    "targetType": "DATABASE",
+    "domain": "Marketing",
+    "lastRun": "2024-02-04T03:00:00Z"
+  },
+  {
+    "id": "pipe_005",
+    "name": "Web Events Ingestion",
+    "description": "High-volume web analytics event streaming",
+    "status": "ACTIVE",
+    "schedule": "STREAMING",
+    "sourceType": "KAFKA",
+    "targetType": "DATA_LAKE",
+    "domain": "Marketing",
+    "lastRun": "2024-02-04T11:45:00Z"
+  },
+  {
+    "id": "pipe_006",
+    "name": "Financial ETL Process",
+    "description": "Nightly financial data aggregation and validation",
+    "status": "ACTIVE",
+    "schedule": "0 4 * * *",
+    "sourceType": "DATABASE",
+    "targetType": "DATABASE",
+    "domain": "Finance",
+    "lastRun": "2024-02-04T04:00:00Z"
+  },
+  {
+    "id": "pipe_007",
+    "name": "Budget Data Load",
+    "description": "Weekly budget forecast data import",
+    "status": "ACTIVE",
+    "schedule": "0 5 * * 1",
+    "sourceType": "FILE",
+    "targetType": "DATABASE",
+    "domain": "Finance",
+    "lastRun": "2024-01-29T05:00:00Z"
+  },
+  {
+    "id": "pipe_008",
+    "name": "Employee Data Sync",
+    "description": "Bi-directional sync with HR system",
+    "status": "ACTIVE",
+    "schedule": "0 6 * * *",
+    "sourceType": "REST_API",
+    "targetType": "DATABASE",
+    "domain": "HR",
+    "lastRun": "2024-02-04T06:00:00Z"
+  },
+  {
+    "id": "pipe_009",
+    "name": "Inventory Real-time Feed",
+    "description": "Real-time inventory level updates from warehouse systems",
+    "status": "ACTIVE",
+    "schedule": "STREAMING",
+    "sourceType": "KAFKA",
+    "targetType": "DATABASE",
+    "domain": "Operations",
+    "lastRun": "2024-02-04T11:50:00Z"
+  },
+  {
+    "id": "pipe_010",
+    "name": "Supply Chain Integration",
+    "description": "Daily supply chain and vendor data updates",
+    "status": "ACTIVE",
+    "schedule": "0 1 * * *",
+    "sourceType": "REST_API",
+    "targetType": "DATABASE",
+    "domain": "Operations",
+    "lastRun": "2024-02-04T01:00:00Z"
+  },
+  {
+    "id": "pipe_011",
+    "name": "Support Ticket Replication",
+    "description": "Replicate support tickets from CRM to data warehouse",
+    "status": "ACTIVE",
+    "schedule": "0 */4 * * *",
+    "sourceType": "DATABASE",
+    "targetType": "DATABASE",
+    "domain": "Customer Service",
+    "lastRun": "2024-02-04T08:00:00Z"
+  },
+  {
+    "id": "pipe_012",
+    "name": "Social Media Ingestion",
+    "description": "Social media mentions and sentiment data pipeline",
+    "status": "INACTIVE",
+    "schedule": "0 */6 * * *",
+    "sourceType": "REST_API",
+    "targetType": "DATA_LAKE",
+    "domain": "Marketing",
+    "lastRun": "2024-01-15T12:00:00Z"
+  },
+  {
+    "id": "pipe_013",
+    "name": "Order Fulfillment Stream",
+    "description": "Real-time order processing and fulfillment updates",
+    "status": "ACTIVE",
+    "schedule": "STREAMING",
+    "sourceType": "KAFKA",
+    "targetType": "DATABASE",
+    "domain": "Operations",
+    "lastRun": "2024-02-04T11:55:00Z"
+  },
+  {
+    "id": "pipe_014",
+    "name": "Shipping Manifest Process",
+    "description": "Daily shipping manifest data processing",
+    "status": "ACTIVE",
+    "schedule": "0 3 * * *",
+    "sourceType": "FILE",
+    "targetType": "DATABASE",
+    "domain": "Operations",
+    "lastRun": "2024-02-04T03:00:00Z"
+  },
+  {
+    "id": "pipe_015",
+    "name": "Legacy System Migration",
+    "description": "Pipeline for migrating data from legacy billing system",
+    "status": "ERROR",
+    "schedule": "0 7 * * *",
+    "sourceType": "DATABASE",
+    "targetType": "DATABASE",
+    "domain": "Finance",
+    "lastRun": "2024-02-01T07:00:00Z"
+  }
+]

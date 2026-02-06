@@ -3,8 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Data Enterprise Portal</title>
+    <style>
+      /* Fix blurry text on Windows high-DPI displays */
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        font-feature-settings: "liga" 1, "calt" 1;
+      }
+      /* Prevent sub-pixel rendering issues */
+      * {
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Ensure sharp rendering on all displays */
+      canvas {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+        image-rendering: pixelated;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

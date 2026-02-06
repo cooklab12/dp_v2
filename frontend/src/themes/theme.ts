@@ -298,4 +298,25 @@ const themeOptions: ThemeOptions = {
 
 const theme = createTheme(themeOptions);
 
+// Add global styles for crisp rendering on high-DPI displays
+if (typeof document !== 'undefined') {
+  const style = document.createElement('style');
+  style.innerHTML = `
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    /* Fix blurry canvas/SVG rendering */
+    canvas, svg {
+      shape-rendering: crispEdges;
+    }
+    /* Prevent sub-pixel antialiasing issues */
+    .MuiTypography-root {
+      text-rendering: optimizeLegibility;
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 export default theme;

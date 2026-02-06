@@ -58,7 +58,7 @@ pnpm-debug.log*
 .env.production.local
 
 # Data (keep structure, ignore content)
-backend/data/*.json
+# backend/data/*.json  # Commented out - keep mock data in repo
 !backend/data/.gitkeep
 
 # Docker
